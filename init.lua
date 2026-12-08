@@ -627,10 +627,6 @@ require('crates').setup {
   -- },
 }
 
--- Java LSP
--- See ftplugin/java.lua for the whole configuration
-vim.pack.add { 'https://codeberg.org/mfussenegger/nvim-jdtls' }
-
 -- =========
 -- || LSP ||
 -- =========
@@ -641,8 +637,8 @@ require('mason').setup()
 require('mason-tool-installer').setup {
   ensure_installed = {
     -- LSP
-    'jdtls', -- Java: started in ftplugin/java.lua
     -- 'html-lsp',
+    'jdtls', -- Java
     -- 'kotlin-lsp',
     -- 'superhtml',
     -- 'tailwindcss-language-server',

@@ -1,3 +1,6 @@
+-- Java
+-- https://github.com/eclipse-jdtls/eclipse.jdt.ls
+
 -- TODO: add Sonarqube https://github.com/williamboman/mason.nvim/issues/247
 -- TODO: debug/test https://www.youtube.com/watch?v=TryxysOh-fI
 
