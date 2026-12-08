@@ -40,6 +40,16 @@ Note: `<leader>` is `space` in this configuration.
 - `<leader>ls` - [L]SP: document [s]ymbols
 - `<leader>lS` - [L]SP: workspace [S]ymbols
 
+### Plugin with vim.pack
+
+- `:checkhealth vim.pack`
+- `:lua vim.pack.update()` - update all plugins
+- `:lua vim.pack.update({ 'mini.nvim' })`
+- `:lua vim.pack.update(nil, { offline = true })` - show the current state of plugins without downloading new changes from sources
+- `:lua vim.pack.update(nil, { target = 'lockfile' })` - make sure that plugin state on disk is the same as recorded in the lockfile
+- `:lua vim.pack.del({ 'nvim-lspconfig', 'nvim-treesitter' })` - delete plugin(s) from disk. This will also remove the plugin from the lockfile
+- After an update a confirmation buffer is shown with update details for the user to read, confirm (execute `:write` for that) or deny (close the window for that, like with `:quit`) the update
+
 ### oil.nvim plugin
 
 - `-` - open parent directory
