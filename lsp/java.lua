@@ -4,9 +4,16 @@
 -- TODO: add Sonarqube https://github.com/williamboman/mason.nvim/issues/247
 -- TODO: debug/test https://www.youtube.com/watch?v=TryxysOh-fI
 
+vim.keymap.set('n', '<leader>jo', "<cmd>lua require'jdtls'.organize_imports()<cr>", { desc = '[j]ava: [o]rganize imports' })
+vim.keymap.set('n', '<leader>jv', "<cmd>lua require('jdtls').extract_variable()<cr>", { desc = '[j]ava: extract [v]ariable' })
+vim.keymap.set('v', '<leader>jv', "<esc><cmd>lua require('jdtls').extract_variable(true)<cr>", { desc = '[j]ava: extract [v]ariable' })
+vim.keymap.set('n', '<leader>jc', "<cmd>lua require('jdtls').extract_constant()<cr>", { desc = '[j]ava: extract [c]onstant' })
+vim.keymap.set('v', '<leader>jc', "<esc><cmd>lua require('jdtls').extract_constant(true)<cr>", { desc = '[j]ava: extract [c]onstant' })
+vim.keymap.set('v', '<leader>jm', "<esc><cmd>lua require('jdtls').extract_method(true)<cr>", { desc = '[j]ava: extract [m]ethod' })
+
 local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ':p:h:t')
 local workspace_dir = vim.fn.stdpath 'data' .. '/jdtls-workspace/' .. project_name
-local jdtls_path = vim.fn.expand '$MASON/packages/jdtls'
+local jdtls_path = vim.fn.stdpath 'data' .. '/mason/packages/jdtls'
 
 local lombok_version = '1.18.46'
 local lombok_dir = vim.fn.stdpath 'data' .. '/java'
@@ -40,7 +47,7 @@ else
 end
 
 -- See `:help vim.lsp.start_client` for an overview of the supported `config` options.
-local config = {
+return {
   -- The command that starts the language server
   -- See: https://github.com/eclipse/eclipse.jdt.ls#running-from-the-command-line
   -- cmd = { vim.fn.stdpath 'data' .. '/mason/bin/jdtls.CMD' },
@@ -267,16 +274,7 @@ local config = {
       },
     },
   },
+
+  -- Add autocomplete of function parameters
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
 }
-
--- Add autocomplete of function parameters
-config.capabilities = require('blink.cmp').get_lsp_capabilities()
-
-vim.keymap.set('n', '<leader>jo', "<cmd>lua require'jdtls'.organize_imports()<cr>", { desc = '[j]ava: [o]rganize imports' })
-vim.keymap.set('n', '<leader>jv', "<cmd>lua require('jdtls').extract_variable()<cr>", { desc = '[j]ava: extract [v]ariable' })
-vim.keymap.set('v', '<leader>jv', "<esc><cmd>lua require('jdtls').extract_variable(true)<cr>", { desc = '[j]ava: extract [v]ariable' })
-vim.keymap.set('n', '<leader>jc', "<cmd>lua require('jdtls').extract_constant()<cr>", { desc = '[j]ava: extract [c]onstant' })
-vim.keymap.set('v', '<leader>jc', "<esc><cmd>lua require('jdtls').extract_constant(true)<cr>", { desc = '[j]ava: extract [c]onstant' })
-vim.keymap.set('v', '<leader>jm', "<esc><cmd>lua require('jdtls').extract_method(true)<cr>", { desc = '[j]ava: extract [m]ethod' })
-
-return config
