@@ -1,8 +1,6 @@
 -- Java
 -- https://github.com/eclipse-jdtls/eclipse.jdt.ls
 
--- TODO: add Sonarqube https://github.com/williamboman/mason.nvim/issues/247
-
 vim.keymap.set('n', '<leader>jo', "<cmd>lua require'jdtls'.organize_imports()<cr>", { desc = '[j]ava: [o]rganize imports' })
 vim.keymap.set('n', '<leader>jv', "<cmd>lua require('jdtls').extract_variable()<cr>", { desc = '[j]ava: extract [v]ariable' })
 vim.keymap.set('v', '<leader>jv', "<esc><cmd>lua require('jdtls').extract_variable(true)<cr>", { desc = '[j]ava: extract [v]ariable' })

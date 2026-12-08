@@ -711,6 +711,70 @@ require('crates').setup {
   -- },
 }
 
+vim.pack.add { 'https://gitlab.com/schrieveslaach/sonarlint.nvim' }
+
+local sonarlint_analyzers_path = vim.fn.stdpath 'data' .. '/mason/packages/sonarlint-language-server/extension/analyzers/'
+-- Server ID found in Administration > System
+local sonarlint_server_id = '<server id to use in projects>'
+local sonarlint_server_url = 'https://<sq-domain.yourcompany.com>'
+
+require('sonarlint').setup {
+  connected = {
+    -- client_id is the ID of the Sonar LSP
+    -- url is the url it wants to connect to
+    get_credentials = function(client_id, url)
+      -- This must return a string (User token)
+      -- This is the default function. You can just set the environment variable.
+      return vim.fn.getenv 'SONAR_TOKEN'
+    end,
+  },
+  server = {
+    cmd = {
+      'sonarlint-language-server',
+      '-stdio',
+      '-analyzers',
+      -- Paths to the analyzers needed
+      sonarlint_analyzers_path .. 'sonarjava.jar',
+    },
+    settings = {
+      sonarlint = {
+        connectedMode = {
+          connections = {
+            sonarqube = {
+              {
+                connectionId = sonarlint_server_id,
+                -- This is the url that will go into get_credentials
+                serverUrl = sonarlint_server_url,
+                disableNotifications = false,
+              },
+            },
+          },
+        },
+      },
+    },
+
+    before_init = function(params, config)
+      -- Your personal configuration needs to provide a mapping of root folders and project keys
+      --
+      -- In the future a integration with https://github.com/folke/neoconf.nvim or some similar
+      -- plugin, might be worthwhile.
+      local project_root_and_ids = {
+        -- Project key in Projet Information > Project Key
+        ['/path/to/project/root'] = '<project key you to take from sonarqube>',
+      }
+
+      config.settings.sonarlint.connectedMode.project = {
+        connectionId = sonarlint_server_id,
+        projectKey = project_root_and_ids[params.rootPath],
+      }
+    end,
+  },
+
+  filetypes = {
+    'java',
+  },
+}
+
 -- =========
 -- || LSP ||
 -- =========
@@ -724,6 +788,7 @@ require('mason-tool-installer').setup {
     -- 'html-lsp',
     'jdtls', -- Java
     -- 'kotlin-lsp',
+    'sonarlint-language-server',
     -- 'superhtml',
     -- 'tailwindcss-language-server',
     -- Formatter
