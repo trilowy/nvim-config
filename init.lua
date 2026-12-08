@@ -635,8 +635,6 @@ vim.pack.add { 'https://codeberg.org/mfussenegger/nvim-jdtls' }
 -- || LSP ||
 -- =========
 
--- :checkhealth lsp
-
 -- Automatically install following LSP with Mason
 require('mason').setup()
 

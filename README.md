@@ -40,6 +40,10 @@ Note: `<leader>` is `space` in this configuration.
 - `<leader>ls` - [L]SP: document [s]ymbols
 - `<leader>lS` - [L]SP: workspace [S]ymbols
 
+### LSP
+
+- `:checkhealth lsp`
+
 ### Plugin with vim.pack
 
 - `:checkhealth vim.pack`
