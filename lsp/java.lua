@@ -79,7 +79,7 @@ local config = {
     textDocument = {
       completion = {
         completionItem = {
-          snippentSupport = true,
+          snippetSupport = true,
         },
       },
     },
