@@ -79,18 +79,7 @@ return {
 
   -- Add autocomplete of function parameters
   -- Also add snippets like "sysout"
-  capabilities = {
-    workspace = {
-      configuration = true,
-    },
-    textDocument = {
-      completion = {
-        completionItem = {
-          snippetSupport = true,
-        },
-      },
-    },
-  },
+  capabilities = require('blink.cmp').get_lsp_capabilities(),
 
   -- Here you can configure eclipse.jdt.ls specific settings
   -- See https://github.com/eclipse/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
@@ -274,7 +263,4 @@ return {
       },
     },
   },
-
-  -- Add autocomplete of function parameters
-  capabilities = require('blink.cmp').get_lsp_capabilities(),
 }
