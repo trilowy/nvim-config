@@ -50,7 +50,6 @@ end
 return {
   -- The command that starts the language server
   -- See: https://github.com/eclipse/eclipse.jdt.ls#running-from-the-command-line
-  -- cmd = { vim.fn.stdpath 'data' .. '/mason/bin/jdtls.CMD' },
   cmd = {
     'java',
     '-Declipse.application=org.eclipse.jdt.ls.core.id1',
@@ -76,10 +75,6 @@ return {
   filetypes = { 'java' },
 
   root_markers = { 'pom.xml', '.git' },
-
-  -- Add autocomplete of function parameters
-  -- Also add snippets like "sysout"
-  capabilities = require('blink.cmp').get_lsp_capabilities(),
 
   -- Here you can configure eclipse.jdt.ls specific settings
   -- See https://github.com/eclipse/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
