@@ -2,7 +2,6 @@
 -- https://github.com/eclipse-jdtls/eclipse.jdt.ls
 
 -- TODO: add Sonarqube https://github.com/williamboman/mason.nvim/issues/247
--- TODO: debug/test https://www.youtube.com/watch?v=TryxysOh-fI
 
 vim.keymap.set('n', '<leader>jo', "<cmd>lua require'jdtls'.organize_imports()<cr>", { desc = '[j]ava: [o]rganize imports' })
 vim.keymap.set('n', '<leader>jv', "<cmd>lua require('jdtls').extract_variable()<cr>", { desc = '[j]ava: extract [v]ariable' })
@@ -31,6 +30,10 @@ if vim.fn.filereadable(lombok_jar) == 0 then
     'https://projectlombok.org/downloads/lombok-' .. lombok_version .. '.jar',
   }
 end
+
+-- Debugger
+local java_debug_path = vim.fn.stdpath 'data' .. '/mason/packages/java-debug-adapter/extension/server/'
+local java_debug_jar = vim.fn.glob(java_debug_path .. 'com.microsoft.java.debug.plugin-*.jar')
 
 -- Determine OS
 local os
@@ -256,6 +259,12 @@ return {
           'cleanup.primitive_rather_than_wrapper',
         },
       },
+    },
+  },
+
+  init_options = {
+    bundles = {
+      java_debug_jar,
     },
   },
 }

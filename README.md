@@ -92,6 +92,18 @@ Note: `<leader>` is `space` in this configuration.
 - `<leader>rD` - [r]ust crates: [D]ocumentation
 - `<leader>rC` - [r]ust crates: open [C]rates.io
 
+### nvim-dap-ui, nvim-dap plugins
+
+- `<F7>` - de[b]ug: step into
+- `<F8>` - de[b]ug: step over
+- `<F9>` - de[b]ug: step out
+- `<F10>` - de[b]ug: toggle [b]reakpoint, also start remote debug session
+- `<leader>bb` - de[b]ug: toggle [b]reakpoint
+- `<leader>bB` - de[b]ug: set [B]reakpoint condition
+- `<leader>br` - de[b]ug: open [R]EPL
+- `<leader>bu` - de[b]ug: toggle [U]I
+- `<leader>bt` - de[b]ug: [t]erminate
+
 ### telescope.nvim, gitsigns.nvim and vim-flog plugins
 
 - `<leader>gb` - [g]it: [b]ranches

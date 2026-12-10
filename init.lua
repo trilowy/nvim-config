@@ -580,6 +580,147 @@ vim.pack.add {
 require('coerce').setup()
 local coerce_which_key_keymaps = require('coerce.keymaps').which_key_expand
 
+-- Debug (DAP)
+vim.pack.add {
+  'https://github.com/rcarriga/nvim-dap-ui',
+  -- Dependencies
+  'https://github.com/mfussenegger/nvim-dap',
+  'https://github.com/nvim-neotest/nvim-nio',
+  'https://github.com/thehamsta/nvim-dap-virtual-text',
+}
+
+local dap = require 'dap'
+local dapui = require 'dapui'
+
+-- DAP
+-- TODO: DAP UI configuration
+-- TODO: follow breakpoints
+dapui.setup {
+  -- icons = {
+  --   expanded = '▾',
+  --   collapsed = '▸',
+  --   current_frame = '▸',
+  -- },
+  --
+  -- layouts = {
+  --   {
+  --     elements = {
+  --       'scopes',
+  --       'breakpoints',
+  --       'stacks',
+  --       'watches',
+  --     },
+  --     size = 40,
+  --     position = 'left',
+  --   },
+  --   {
+  --     elements = {
+  --       'repl',
+  --       'console',
+  --     },
+  --     size = 10,
+  --     position = 'bottom',
+  --   },
+  -- },
+  --
+  -- controls = {
+  --   enabled = true,
+  --   element = 'repl',
+  --   icons = {
+  --     pause = '⏸',
+  --     play = '▶',
+  --     step_into = '⏎',
+  --     step_over = '⏭',
+  --     step_out = '⏮',
+  --     step_back = 'b',
+  --     run_last = '▶▶',
+  --     terminate = '⏹',
+  --     disconnect = '⏏',
+  --   },
+  -- },
+}
+
+-- vim.fn.sign_define('DapBreakpoint', {
+--   text = '🔴',
+--   texthl = 'DiagnosticError',
+--   linehl = '',
+--   numhl = '',
+-- })
+--
+-- vim.fn.sign_define('DapBreakpointCondition', {
+--   text = '🟡',
+--   texthl = 'DiagnosticWarn',
+-- })
+--
+-- vim.fn.sign_define('DapBreakpointRejected', {
+--   text = '🚫',
+--   texthl = 'DiagnosticError',
+-- })
+--
+-- vim.fn.sign_define('DapLogPoint', {
+--   text = '📝',
+--   texthl = 'DiagnosticInfo',
+-- })
+--
+-- vim.fn.sign_define('DapStopped', {
+--   text = '▶',
+--   texthl = 'DiagnosticInfo',
+-- })
+-- vim.api.nvim_set_hl(0, "DapBreakpoint", { fg = "#e06c75" })
+-- vim.api.nvim_set_hl(0, "DapStopped", { fg = "#98c379" })
+
+-- Automatically open/close UI
+dap.listeners.after.event_initialized['dapui_config'] = function()
+  dapui.open()
+end
+
+dap.listeners.before.event_terminated['dapui_config'] = function()
+  dapui.close()
+end
+
+dap.listeners.before.event_exited['dapui_config'] = function()
+  dapui.close()
+end
+
+-- Connect JDWP with DAP
+dap.adapters.java = function(callback)
+  local clients = vim.lsp.get_clients {
+    bufnr = vim.api.nvim_get_current_buf(),
+    name = 'java',
+  }
+
+  local client = clients[1]
+
+  assert(client, 'jdtls (java) client not found')
+
+  client:request('workspace/executeCommand', {
+    command = 'vscode.java.startDebugSession',
+    arguments = {},
+  }, function(err, port)
+    assert(not err, vim.inspect(err))
+
+    callback {
+      type = 'server',
+      host = '127.0.0.1',
+      port = port,
+    }
+  end)
+end
+
+-- Launch Spring Boot app with:
+-- -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=localhost:5005"
+-- or for test:
+-- -Dmaven.surefire.debug
+dap.configurations.java = {
+  {
+    type = 'java',
+    request = 'attach',
+    name = 'Attach to Spring Boot',
+    hostName = '127.0.0.1',
+    port = 5005,
+  },
+}
+
 -- TODO: Buffer navigation
 -- vim.pack.add { 'https://github.com/otavioschwanck/arrow.nvim' }
 -- vim.pack.add { { src = 'https://github.com/ThePrimeagen/harpoon/tree/harpoon2', version = 'harpoon2' } }
@@ -640,6 +781,8 @@ require('mason-tool-installer').setup {
     -- 'tailwindcss-language-server',
     -- Formatter
     'prettierd',
+    -- DAP
+    'java-debug-adapter',
   },
 }
 
@@ -821,6 +964,7 @@ vim.keymap.set('n', '[t', function()
 end, { desc = 'previous [t]odo comment' })
 
 require('which-key').add {
+  { '<leader>b', group = 'De[b]ug', mode = { 'n' } },
   { '<leader>g', group = '[G]it', mode = { 'n', 'v' } },
   { '<leader>l', group = '[L]SP', mode = { 'n', 'v' } },
   { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
@@ -899,6 +1043,19 @@ vim.keymap.set('n', '\\', '<cmd>Neotree position=float reveal<cr>', { desc = 'Ne
 
 vim.keymap.set('n', '<leader>k', '<Plug>(coerce-motion)', { desc = 'change case for motion' })
 vim.keymap.set('v', '<leader>k', '<Plug>(coerce-visual)', { desc = 'change case for selection' })
+
+-- DAP
+vim.keymap.set('n', '<F7>', dap.step_into, { desc = 'de[b]ug: step into' })
+vim.keymap.set('n', '<F8>', dap.step_over, { desc = 'de[b]ug: step over' })
+vim.keymap.set('n', '<F9>', dap.step_out, { desc = 'de[b]ug: step out' })
+vim.keymap.set('n', '<F10>', dap.continue, { desc = 'de[b]ug: toggle [b]reakpoint' }) -- Also start remote debug session
+vim.keymap.set('n', '<leader>bb', dap.toggle_breakpoint, { desc = 'de[b]ug: toggle [b]reakpoint' })
+vim.keymap.set('n', '<leader>bB', function()
+  dap.set_breakpoint(vim.fn.input 'Breakpoint condition: ')
+end, { desc = 'de[b]ug: set [B]reakpoint condition' })
+vim.keymap.set('n', '<leader>br', dap.repl.open, { desc = 'de[b]ug: open [R]EPL' })
+vim.keymap.set('n', '<leader>bu', dapui.toggle, { desc = 'de[b]ug: toggle [U]I' })
+vim.keymap.set('n', '<leader>bt', dap.terminate, { desc = 'de[b]ug: [t]erminate' })
 
 local crates = require 'crates'
 vim.keymap.set('n', '<leader>rt', crates.toggle, { desc = '[r]ust crates: [t]oggle' })
