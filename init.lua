@@ -1004,7 +1004,10 @@ vim.keymap.set({ 'n', 'v' }, '<leader>de', function()
   dapui.eval()
 end, { desc = '[d]ebug: [e]valuate' })
 vim.keymap.set('n', '<leader>du', dapui.toggle, { desc = '[d]ebug: toggle [U]I' })
-vim.keymap.set('n', '<leader>dt', dap.terminate, { desc = '[d]ebug: [t]erminate' })
+vim.keymap.set('n', '<leader>dt', function()
+  dap.terminate()
+  dapui.close()
+end, { desc = '[d]ebug: [t]erminate' })
 
 local crates = require 'crates'
 vim.keymap.set('n', '<leader>rt', crates.toggle, { desc = '[r]ust crates: [t]oggle' })
