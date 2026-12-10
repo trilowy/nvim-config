@@ -26,7 +26,7 @@ Note: `<leader>` is `space` in this configuration.
 
 - `<leader>w` - [w]rite buffer
 - `<leader>c` - [c]lose buffer
-- `<leader>d` - close all buffers except current one
+- `<leader>C` - [C]lose all buffers except current one
 - `]q` - next [q]uickfix
 - `[q` - previous [q]uickfix
 - `gd` - LSP: [g]oto [d]efinition
@@ -94,15 +94,15 @@ Note: `<leader>` is `space` in this configuration.
 
 ### nvim-dap-ui, nvim-dap plugins
 
-- `<F7>` - de[b]ug: step into
-- `<F8>` - de[b]ug: step over
-- `<F9>` - de[b]ug: step out
-- `<F10>` - de[b]ug: toggle [b]reakpoint, also start remote debug session
-- `<leader>bb` - de[b]ug: toggle [b]reakpoint
-- `<leader>bB` - de[b]ug: set [B]reakpoint condition
-- `<leader>br` - de[b]ug: open [R]EPL
-- `<leader>bu` - de[b]ug: toggle [U]I
-- `<leader>bt` - de[b]ug: [t]erminate
+- `<F7>` - debug: step into
+- `<F8>` - debug: step over
+- `<F9>` - debug: step out
+- `<F10>` - debug: continue, also start remote debug session
+- `<leader>db` - [d]ebug: toggle [b]reakpoint
+- `<leader>dB` - [d]ebug: set [B]reakpoint condition
+- `<leader>de` - [d]ebug: [e]valuate
+- `<leader>du` - [d]ebug: toggle [U]I
+- `<leader>dt` - [d]ebug: [t]erminate
 
 ### telescope.nvim, gitsigns.nvim and vim-flog plugins
 
@@ -129,16 +129,16 @@ Note: `<leader>` is `space` in this configuration.
   - `g<C-x>` - Cycle through available layouts.
   - `[x` - In the merge-tool: jump to the previous conflict
   - `]x` - In the merge-tool: jump to the next conflict
-  - `<leader>Co` - Choose the OURS version of a conflict
-  - `<leader>Ct` - Choose the THEIRS version of a conflict
-  - `<leader>Cb` - Choose the BASE version of a conflict
-  - `<leader>Ca` - Choose all the versions of a conflict
-  - `dx` - Delete the conflict re<leader>Cion
-  - `<leader>CO` - Choose the OURS version of a conflict for the whole file
-  - `<leader>CT` - Choose the THEIRS version of a conflict for the whole file
-  - `<leader>CB` - Choose the BASE version of a conflict for the whole file
-  - `<leader>CA` - Choose all the versions of a conflict for the whole file
-  - `dX` - Delete the conflict re<leader>Cion for the whole file
+  - `dx` - Delete the conflict region
+  - `dX` - Delete the conflict region for the whole file
+  - `<leader>gCo` - Choose the OURS version of a conflict
+  - `<leader>gCt` - Choose the THEIRS version of a conflict
+  - `<leader>gCb` - Choose the BASE version of a conflict
+  - `<leader>gCa` - Choose all the versions of a conflict
+  - `<leader>gCO` - Choose the OURS version of a conflict for the whole file
+  - `<leader>gCT` - Choose the THEIRS version of a conflict for the whole file
+  - `<leader>gCB` - Choose the BASE version of a conflict for the whole file
+  - `<leader>gCA` - Choose all the versions of a conflict for the whole file
 - `<leader>gh` - [g]it: project commit [h]istory
 - `<leader>gl` - [g]it: [l]og
 

@@ -543,14 +543,14 @@ require('diffview').setup {
   },
   keymaps = {
     view = {
-      { 'n', '<leader>Co', diffview_actions.conflict_choose 'ours', { desc = 'Choose the OURS version of a conflict' } },
-      { 'n', '<leader>Ct', diffview_actions.conflict_choose 'theirs', { desc = 'Choose the THEIRS version of a conflict' } },
-      { 'n', '<leader>Cb', diffview_actions.conflict_choose 'base', { desc = 'Choose the BASE version of a conflict' } },
-      { 'n', '<leader>Ca', diffview_actions.conflict_choose 'all', { desc = 'Choose all the versions of a conflict' } },
-      { 'n', '<leader>CO', diffview_actions.conflict_choose_all 'ours', { desc = 'Choose the OURS version of a conflict for the whole file' } },
-      { 'n', '<leader>CT', diffview_actions.conflict_choose_all 'theirs', { desc = 'Choose the THEIRS version of a conflict for the whole file' } },
-      { 'n', '<leader>CB', diffview_actions.conflict_choose_all 'base', { desc = 'Choose the BASE version of a conflict for the whole file' } },
-      { 'n', '<leader>CA', diffview_actions.conflict_choose_all 'all', { desc = 'Choose all the versions of a conflict for the whole file' } },
+      { 'n', '<leader>gCo', diffview_actions.conflict_choose 'ours', { desc = 'Choose the OURS version of a conflict' } },
+      { 'n', '<leader>gCt', diffview_actions.conflict_choose 'theirs', { desc = 'Choose the THEIRS version of a conflict' } },
+      { 'n', '<leader>gCb', diffview_actions.conflict_choose 'base', { desc = 'Choose the BASE version of a conflict' } },
+      { 'n', '<leader>gCa', diffview_actions.conflict_choose 'all', { desc = 'Choose all the versions of a conflict' } },
+      { 'n', '<leader>gCO', diffview_actions.conflict_choose_all 'ours', { desc = 'Choose the OURS version of a conflict for the whole file' } },
+      { 'n', '<leader>gCT', diffview_actions.conflict_choose_all 'theirs', { desc = 'Choose the THEIRS version of a conflict for the whole file' } },
+      { 'n', '<leader>gCB', diffview_actions.conflict_choose_all 'base', { desc = 'Choose the BASE version of a conflict for the whole file' } },
+      { 'n', '<leader>gCA', diffview_actions.conflict_choose_all 'all', { desc = 'Choose all the versions of a conflict for the whole file' } },
     },
   },
 }
@@ -586,88 +586,35 @@ vim.pack.add {
   -- Dependencies
   'https://github.com/mfussenegger/nvim-dap',
   'https://github.com/nvim-neotest/nvim-nio',
-  'https://github.com/thehamsta/nvim-dap-virtual-text',
+  -- 'https://github.com/thehamsta/nvim-dap-virtual-text', -- Inline hint for variable value
 }
 
 local dap = require 'dap'
 local dapui = require 'dapui'
 
 -- DAP
--- TODO: DAP UI configuration
--- TODO: follow breakpoints
 dapui.setup {
-  -- icons = {
-  --   expanded = '▾',
-  --   collapsed = '▸',
-  --   current_frame = '▸',
-  -- },
-  --
-  -- layouts = {
-  --   {
-  --     elements = {
-  --       'scopes',
-  --       'breakpoints',
-  --       'stacks',
-  --       'watches',
-  --     },
-  --     size = 40,
-  --     position = 'left',
-  --   },
-  --   {
-  --     elements = {
-  --       'repl',
-  --       'console',
-  --     },
-  --     size = 10,
-  --     position = 'bottom',
-  --   },
-  -- },
-  --
-  -- controls = {
-  --   enabled = true,
-  --   element = 'repl',
-  --   icons = {
-  --     pause = '⏸',
-  --     play = '▶',
-  --     step_into = '⏎',
-  --     step_over = '⏭',
-  --     step_out = '⏮',
-  --     step_back = 'b',
-  --     run_last = '▶▶',
-  --     terminate = '⏹',
-  --     disconnect = '⏏',
-  --   },
-  -- },
+  layouts = {
+    {
+      elements = {
+        { id = 'repl', size = 0.15 },
+        { id = 'stacks', size = 0.85 },
+        -- 'console',
+      },
+      size = 5,
+      position = 'bottom',
+    },
+    {
+      elements = {
+        { id = 'breakpoints', size = 0.35 },
+        { id = 'scopes', size = 0.50 },
+        { id = 'watches', size = 0.15 },
+      },
+      size = 60,
+      position = 'right',
+    },
+  },
 }
-
--- vim.fn.sign_define('DapBreakpoint', {
---   text = '🔴',
---   texthl = 'DiagnosticError',
---   linehl = '',
---   numhl = '',
--- })
---
--- vim.fn.sign_define('DapBreakpointCondition', {
---   text = '🟡',
---   texthl = 'DiagnosticWarn',
--- })
---
--- vim.fn.sign_define('DapBreakpointRejected', {
---   text = '🚫',
---   texthl = 'DiagnosticError',
--- })
---
--- vim.fn.sign_define('DapLogPoint', {
---   text = '📝',
---   texthl = 'DiagnosticInfo',
--- })
---
--- vim.fn.sign_define('DapStopped', {
---   text = '▶',
---   texthl = 'DiagnosticInfo',
--- })
--- vim.api.nvim_set_hl(0, "DapBreakpoint", { fg = "#e06c75" })
--- vim.api.nvim_set_hl(0, "DapStopped", { fg = "#98c379" })
 
 -- Automatically open/close UI
 dap.listeners.after.event_initialized['dapui_config'] = function()
@@ -926,7 +873,7 @@ vim.keymap.set('n', '<leader>c', '<cmd>bd<cr>', { desc = '[c]lose buffer' })
 -- e# = open the last buffer for editing.
 -- bd# = delete the [No Name] buffer that gets created
 -- '" = keep cursor position
-vim.keymap.set('n', '<leader>d', '<cmd>%bd|e#|bd#<cr>|\'"', { desc = 'close all buffers except current one' })
+vim.keymap.set('n', '<leader>C', '<cmd>%bd|e#|bd#<cr>|\'"', { desc = '[C]lose all buffers except current one' })
 vim.keymap.set('n', ']q', '<cmd>cnext<cr>', { desc = 'next [q]uickfix' })
 vim.keymap.set('n', '[q', '<cmd>cprev<cr>', { desc = 'previous [q]uickfix' })
 vim.keymap.set('n', '<esc>', '<cmd>nohlsearch<cr>', { desc = 'clear highlight on search' })
@@ -964,7 +911,7 @@ vim.keymap.set('n', '[t', function()
 end, { desc = 'previous [t]odo comment' })
 
 require('which-key').add {
-  { '<leader>b', group = 'De[b]ug', mode = { 'n' } },
+  { '<leader>d', group = '[D]ebug', mode = { 'n' } },
   { '<leader>g', group = '[G]it', mode = { 'n', 'v' } },
   { '<leader>l', group = '[L]SP', mode = { 'n', 'v' } },
   { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
@@ -1045,17 +992,19 @@ vim.keymap.set('n', '<leader>k', '<Plug>(coerce-motion)', { desc = 'change case 
 vim.keymap.set('v', '<leader>k', '<Plug>(coerce-visual)', { desc = 'change case for selection' })
 
 -- DAP
-vim.keymap.set('n', '<F7>', dap.step_into, { desc = 'de[b]ug: step into' })
-vim.keymap.set('n', '<F8>', dap.step_over, { desc = 'de[b]ug: step over' })
-vim.keymap.set('n', '<F9>', dap.step_out, { desc = 'de[b]ug: step out' })
-vim.keymap.set('n', '<F10>', dap.continue, { desc = 'de[b]ug: toggle [b]reakpoint' }) -- Also start remote debug session
-vim.keymap.set('n', '<leader>bb', dap.toggle_breakpoint, { desc = 'de[b]ug: toggle [b]reakpoint' })
-vim.keymap.set('n', '<leader>bB', function()
+vim.keymap.set('n', '<F7>', dap.step_into, { desc = 'debug: step into' })
+vim.keymap.set('n', '<F8>', dap.step_over, { desc = 'debug: step over' })
+vim.keymap.set('n', '<F9>', dap.step_out, { desc = 'debug: step out' })
+vim.keymap.set('n', '<F10>', dap.continue, { desc = 'debug: continue' }) -- Also start remote debug session
+vim.keymap.set('n', '<leader>db', dap.toggle_breakpoint, { desc = '[d]ebug: toggle [b]reakpoint' })
+vim.keymap.set('n', '<leader>dB', function()
   dap.set_breakpoint(vim.fn.input 'Breakpoint condition: ')
-end, { desc = 'de[b]ug: set [B]reakpoint condition' })
-vim.keymap.set('n', '<leader>br', dap.repl.open, { desc = 'de[b]ug: open [R]EPL' })
-vim.keymap.set('n', '<leader>bu', dapui.toggle, { desc = 'de[b]ug: toggle [U]I' })
-vim.keymap.set('n', '<leader>bt', dap.terminate, { desc = 'de[b]ug: [t]erminate' })
+end, { desc = '[d]ebug: set [B]reakpoint condition' })
+vim.keymap.set({ 'n', 'v' }, '<leader>de', function()
+  dapui.eval()
+end, { desc = '[d]ebug: [e]valuate' })
+vim.keymap.set('n', '<leader>du', dapui.toggle, { desc = '[d]ebug: toggle [U]I' })
+vim.keymap.set('n', '<leader>dt', dap.terminate, { desc = '[d]ebug: [t]erminate' })
 
 local crates = require 'crates'
 vim.keymap.set('n', '<leader>rt', crates.toggle, { desc = '[r]ust crates: [t]oggle' })
